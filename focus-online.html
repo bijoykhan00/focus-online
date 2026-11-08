@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Online - Next-Gen Internet</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Montserrat:wght@400;600;700;800&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Montserrat',sans-serif;overflow-x:hidden;transition:background .3s,color .3s;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+img{max-width:100%;display:block;}
+
+body.theme-dark{
+  --bg:#070812; --panel:#0d0f24; --panel2:#12142e; --text:#e8ecff; --text-dim:#8a92c0; --text-dim2:#5a6090;
+  --border:#1f2347; --input-bg:#12142e;
+  background:var(--bg); color:var(--text);
+}
+body.theme-light{
+  --bg:#f3f5fb; --panel:#ffffff; --panel2:#f0f2fa; --text:#10122a; --text-dim:#5a6185; --text-dim2:#8890b5;
+  --border:#dde1f5; --input-bg:#f6f7fc;
+  background:var(--bg); color:var(--text);
+}
+:root{
+  --neon-cyan:#00c2d6; --neon-green:#1fb860; --neon-pink:#ff2e8f; --neon-purple:#a43eff; --neon-orange:#ff8a2e;
+}
+body.theme-dark{ --neon-cyan:#00f2ff; --neon-green:#39ff6a; }
+
+.cut{ clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); }
+
+body.theme-dark::before{
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:1;
+  background-image:
+    linear-gradient(rgba(0,242,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,242,255,0.03) 1px, transparent 1px);
+  background-size:40px 40px;
+}
+
+header{
+  position:sticky; top:0; z-index:1000;
+  background:color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.nav-container{ max-width:1360px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:10px 24px; gap:16px; }
+.logo-img{ height:52px; width:auto; object-fit:contain; }
+nav.main-nav ul{display:flex; gap:8px;}
+nav.main-nav a{
+  font-weight:700; font-size:12.5px; letter-spacing:0.5px; padding:10px 14px; position:relative; color:var(--text);
+  border:1px solid transparent; transition:all .25s; clip-path: polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+}
+nav.main-nav a:hover, nav.main-nav a.active{
+  color:var(--neon-cyan); border-color:color-mix(in srgb, var(--neon-cyan) 40%, transparent); background:color-mix(in srgb, var(--neon-cyan) 8%, transparent);
+}
+.header-right{ display:flex; align-items:center; gap:14px; }
+.theme-toggle{
+  width:52px; height:28px; border-radius:20px; background:var(--panel2); border:1px solid var(--border);
+  position:relative; cursor:pointer; flex-shrink:0;
+}
+.theme-toggle .knob{
+  position:absolute; top:2px; left:2px; width:22px; height:22px; border-radius:50%;
+  background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple)); transition:left .25s;
+  display:flex; align-items:center; justify-content:center; font-size:11px;
+}
+body.theme-light .theme-toggle .knob{ left:28px; }
+.nav-cta{
+  background:linear-gradient(135deg,var(--neon-pink),var(--neon-purple)); color:#fff; padding:11px 22px;
+  font-weight:800; font-size:12px; letter-spacing:1px; clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  box-shadow:0 0 22px rgba(255,46,143,0.4); transition:transform .2s; white-space:nowrap;
+}
+.nav-cta:hover{ transform:translateY(-2px); }
+.menu-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.menu-toggle span{width:26px;height:3px;background:var(--neon-cyan);}
+
+.hero{
+  position:relative; min-height:660px; display:flex; align-items:center; overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--neon-purple) 22%, transparent), transparent 45%),
+    radial-gradient(circle at 85% 75%, color-mix(in srgb, var(--neon-cyan) 16%, transparent), transparent 45%),
+    linear-gradient(160deg, var(--bg), var(--panel2) 60%, var(--bg));
+}
+.hero-grid-overlay{
+  position:absolute; inset:0; z-index:1;
+  background-image: linear-gradient(color-mix(in srgb, var(--neon-cyan) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--neon-cyan) 6%, transparent) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image: radial-gradient(ellipse at 50% 40%, black 10%, transparent 70%);
+}
+.hero-inner{
+  position:relative; z-index:3; max-width:1360px; margin:0 auto; padding:60px 24px;
+  display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; width:100%;
+}
+.status-badge{
+  display:inline-flex; align-items:center; gap:10px; background:color-mix(in srgb, var(--neon-green) 10%, transparent); border:1px solid color-mix(in srgb, var(--neon-green) 50%, transparent);
+  color:var(--neon-green); font-size:12px; font-weight:700; padding:8px 16px; margin-bottom:22px; letter-spacing:1px;
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--neon-green);box-shadow:0 0 10px var(--neon-green);animation:pulse 1.4s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.hero-text h1{ font-family:'Orbitron',sans-serif; font-weight:900; font-size:46px; line-height:1.15; color:var(--text); margin-bottom:18px; }
+.hero-text .highlight{ color:var(--neon-cyan); }
+.hero-text p.sub{ color:var(--text-dim); font-size:15.5px; font-weight:500; margin-bottom:26px; max-width:480px; }
+.price-tag{ font-family:'Orbitron',sans-serif; font-size:36px; font-weight:900; color:var(--neon-orange); margin-bottom:22px;}
+.price-tag span{ font-size:13.5px; color:var(--text-dim); font-weight:500; }
+.hero-cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+.hero-cta{
+  display:inline-flex; align-items:center; gap:10px; background:linear-gradient(135deg,var(--neon-cyan),#0077ff); color:#06111f;
+  padding:15px 30px; font-weight:800; font-size:13.5px; letter-spacing:0.5px;
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+  box-shadow:0 0 30px rgba(0,194,214,0.4); transition:transform .2s; border:none; cursor:pointer;
+}
+.hero-cta:hover{ transform:translateY(-3px); }
+.hero-cta.ghost{ background:transparent; border:1.5px solid var(--border); color:var(--text); box-shadow:none;}
+.hero-cta.ghost:hover{ border-color:var(--neon-cyan); color:var(--neon-cyan); }
+
+.hero-panel{
+  background:var(--panel); border:1px solid var(--border); padding:26px; position:relative; z-index:3;
+  clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);
+  box-shadow:0 0 50px color-mix(in srgb, var(--neon-cyan) 10%, transparent);
+}
+.hero-panel-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; }
+.hp-brand{ display:flex; align-items:center; gap:10px; }
+.hp-brand img{ height:34px; }
+.hp-brand h3{ font-family:'Orbitron',sans-serif; font-size:12.5px; letter-spacing:1px; color:var(--text); }
+.hp-brand h3 span{ color:var(--neon-cyan); }
+.live-tag{ font-size:10px; color:var(--neon-green); border:1px solid var(--neon-green); padding:3px 8px; border-radius:3px; white-space:nowrap; }
+.hero-panel-sub{ font-size:10.5px; color:var(--text-dim2); letter-spacing:1px; margin-bottom:18px; }
+.speed-dial-wrap{ display:flex; justify-content:center; margin-bottom:18px; }
+.speed-dial{ position:relative; width:190px; height:190px; }
+.speed-dial svg{ transform:rotate(-90deg); }
+.speed-dial .bg-ring{ fill:none; stroke:var(--border); stroke-width:14; }
+.speed-dial .val-ring{ fill:none; stroke:url(#speedGrad); stroke-width:14; stroke-linecap:round; stroke-dasharray:534; stroke-dashoffset:534; transition:stroke-dashoffset 1.8s cubic-bezier(.2,.9,.3,1); }
+.speed-dial-center{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.speed-dial-center .num{ font-family:'Orbitron',sans-serif; font-size:32px; font-weight:900; color:var(--text); }
+.speed-dial-center .unit{ font-size:10.5px; color:var(--text-dim); letter-spacing:1px; }
+.speed-dial-center .label{ font-size:8.5px; color:var(--neon-green); letter-spacing:1px; margin-top:4px; }
+.hero-panel-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.hp-stat{ text-align:center; background:var(--panel2); border:1px solid var(--border); padding:12px 6px; clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);}
+.hp-stat .v{ font-family:'Orbitron',sans-serif; font-size:15px; font-weight:800; color:var(--neon-green); }
+.hp-stat .l{ font-size:9px; color:var(--text-dim); letter-spacing:0.5px; margin-top:4px; }
+.hp-footer{ margin-top:14px; text-align:center; font-size:10px; color:var(--text-dim2); letter-spacing:0.5px; border-top:1px solid var(--border); padding-top:12px; }
+.hp-footer b{ color:var(--neon-cyan); }
+
+.stats-bar{ background:var(--panel); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:34px 24px; }
+.stats-row{ max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:20px; text-align:center; }
+.stats-row .stat h3{ font-family:'Orbitron',sans-serif; font-size:26px; font-weight:900; color:var(--neon-cyan); }
+.stats-row .stat p{ color:var(--text-dim); font-size:11px; margin-top:6px; letter-spacing:1px; }
+
+section{ padding:90px 24px; position:relative; z-index:2;}
+.section-inner{ max-width:1360px; margin:0 auto; }
+.section-head{ text-align:center; margin-bottom:54px; }
+.eyebrow{
+  font-family:'Orbitron',sans-serif; display:inline-flex; align-items:center; gap:10px; color:var(--neon-cyan);
+  font-weight:700; font-size:11.5px; letter-spacing:3px; text-transform:uppercase; margin-bottom:14px;
+}
+.eyebrow::before, .eyebrow::after{ content:''; width:30px; height:1px; background:var(--neon-cyan); }
+.section-head h2{ font-family:'Orbitron',sans-serif; font-size:32px; font-weight:800; color:var(--text); letter-spacing:1px; }
+.section-head p{ color:var(--text-dim); max-width:580px; margin:14px auto 0; font-size:14px; }
+
+.feature-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+.feature-card{
+  background:var(--panel); border:1px solid var(--border); padding:30px 22px; text-align:center;
+  clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);
+  transition:all .3s; position:relative; overflow:hidden;
+}
+.feature-card:hover{ border-color:color-mix(in srgb, var(--neon-cyan) 50%, transparent); transform:translateY(-8px); }
+.feature-icon{ width:60px; height:60px; margin:0 auto 18px; display:flex; align-items:center; justify-content:center; font-size:26px;
+  background:var(--panel2); border:1px solid var(--border); clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px); }
+.feature-card h3{ font-family:'Orbitron',sans-serif; font-size:14px; margin-bottom:10px; color:var(--text); letter-spacing:0.5px; }
+.feature-card p{ font-size:12.5px; color:var(--text-dim); }
+
+.ds-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.ds-card{
+  position:relative; padding:28px 24px; background:var(--panel); border:1px solid var(--border); overflow:hidden;
+  clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px); transition:all .3s;
+}
+.ds-card::after{ content:''; position:absolute; bottom:0; left:0; right:0; height:3px; transform:scaleX(0); transition:transform .3s; transform-origin:left;}
+.ds-card.c1::after{ background:var(--neon-cyan); } .ds-card.c2::after{ background:var(--neon-pink); } .ds-card.c3::after{ background:var(--neon-green); }
+.ds-card.c4::after{ background:var(--neon-orange); } .ds-card.c5::after{ background:var(--neon-purple); } .ds-card.c6::after{ background:#4a9eff; }
+.ds-card.c7::after{ background:#ff5e5e; } .ds-card.c8::after{ background:#5effc4; } .ds-card.c9::after{ background:#ffd166; }
+.ds-card:hover{ transform:translateY(-6px); border-color:color-mix(in srgb, var(--text) 20%, transparent); }
+.ds-card:hover::after{ transform:scaleX(1); }
+.ds-icon{ width:50px; height:50px; display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:14px;
+  border:1px solid var(--border); clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);}
+.ds-card.c1 .ds-icon{ color:var(--neon-cyan); background:color-mix(in srgb, var(--neon-cyan) 10%, transparent); }
+.ds-card.c2 .ds-icon{ color:var(--neon-pink); background:color-mix(in srgb, var(--neon-pink) 10%, transparent); }
+.ds-card.c3 .ds-icon{ color:var(--neon-green); background:color-mix(in srgb, var(--neon-green) 10%, transparent); }
+.ds-card.c4 .ds-icon{ color:var(--neon-orange); background:color-mix(in srgb, var(--neon-orange) 10%, transparent); }
+.ds-card.c5 .ds-icon{ color:var(--neon-purple); background:color-mix(in srgb, var(--neon-purple) 10%, transparent); }
+.ds-card.c6 .ds-icon{ color:#4a9eff; background:#4a9eff14; }
+.ds-card.c7 .ds-icon{ color:#ff5e5e; background:#ff5e5e14; }
+.ds-card.c8 .ds-icon{ color:#1fae8a; background:#1fae8a14; }
+.ds-card.c9 .ds-icon{ color:#d6a400; background:#d6a40014; }
+.ds-card h3{ font-family:'Orbitron',sans-serif; font-size:15px; color:var(--text); margin-bottom:10px; }
+.ds-card p{ font-size:12.5px; color:var(--text-dim); margin-bottom:14px; }
+.ds-link{
+  display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:var(--neon-cyan);
+  border:1px solid color-mix(in srgb, var(--neon-cyan) 35%, transparent); padding:7px 14px; clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
+  transition:all .2s; word-break:break-all;
+}
+.ds-link:hover{ background:color-mix(in srgb, var(--neon-cyan) 10%, transparent); }
+.ds-link-list{ display:flex; flex-direction:column; gap:8px; }
+
+.pricing-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+.price-card{
+  background:var(--panel); border:1px solid var(--border); position:relative; display:flex; flex-direction:column;
+  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px); transition:all .3s;
+}
+.price-card:hover{ transform:translateY(-10px); box-shadow:0 25px 50px rgba(0,0,0,0.25); }
+.price-card.popular{ border-color:var(--neon-pink); }
+.popular-tag{
+  position:absolute; top:-1px; left:50%; transform:translateX(-50%); background:var(--neon-pink); color:#fff;
+  font-size:9px; font-weight:800; padding:5px 14px; letter-spacing:1px; clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,8px 100%);
+}
+.price-top{ padding:28px 16px 18px; text-align:center; position:relative; border-bottom:1px solid var(--border); }
+.price-card.t1 .price-top .speed{ color:var(--neon-cyan); } .price-card.t1 .price-top{ background:linear-gradient(180deg,color-mix(in srgb,var(--neon-cyan) 8%,transparent),transparent); }
+.price-card.t2 .price-top .speed{ color:var(--neon-green); } .price-card.t2 .price-top{ background:linear-gradient(180deg,color-mix(in srgb,var(--neon-green) 8%,transparent),transparent); }
+.price-card.t3 .price-top .speed{ color:var(--neon-pink); } .price-card.t3 .price-top{ background:linear-gradient(180deg,color-mix(in srgb,var(--neon-pink) 8%,transparent),transparent); }
+.price-card.t4 .price-top .speed{ color:var(--neon-orange); } .price-card.t4 .price-top{ background:linear-gradient(180deg,color-mix(in srgb,var(--neon-orange) 8%,transparent),transparent); }
+.price-card.t5 .price-top .speed{ color:var(--neon-purple); } .price-card.t5 .price-top{ background:linear-gradient(180deg,color-mix(in srgb,var(--neon-purple) 8%,transparent),transparent); }
+.price-top .plan-name{ font-family:'Orbitron',sans-serif; font-size:12px; font-weight:700; color:var(--text-dim); margin-bottom:8px; letter-spacing:1px; }
+.price-top .speed{ font-family:'Orbitron',sans-serif; font-size:32px; font-weight:900; line-height:1; }
+.price-top .speed span{ font-size:11px; font-weight:600; display:block; margin-top:4px; color:var(--text-dim); }
+.price-body{ padding:22px 18px 26px; text-align:center; flex:1; display:flex; flex-direction:column; }
+.price-body .amount{ font-family:'Orbitron',sans-serif; font-size:24px; font-weight:800; color:var(--text); margin-bottom:2px; }
+.price-body .amount span{ font-size:10.5px; color:var(--text-dim); font-weight:500; }
+.price-feature-list{ margin:14px 0 18px; text-align:left; flex:1; }
+.price-feature-list li{ font-size:11.5px; color:var(--text-dim); padding:5px 0; display:flex; align-items:center; gap:8px; }
+.price-feature-list li::before{ content:'▸'; color:var(--neon-cyan); font-weight:800; }
+.price-select-btn{
+  display:block; text-align:center; background:var(--panel2); border:1px solid var(--border); color:var(--text); font-weight:700; font-size:11.5px;
+  padding:11px; clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px); transition:all .2s; letter-spacing:0.5px;
+}
+.price-select-btn:hover{ background:linear-gradient(135deg,var(--neon-cyan),#0077ff); color:#06111f; border-color:transparent; }
+
+.coverage{ position:relative; overflow:hidden; }
+.bd-map-bg{ position:absolute; inset:0; z-index:0; display:flex; align-items:center; justify-content:center; opacity:0.15; pointer-events:none; }
+.bd-map-bg svg{ width:600px; height:auto; transform:perspective(900px) rotateX(35deg) rotateZ(-4deg); }
+.coverage .section-inner{ position:relative; z-index:2; }
+.coverage-search{ max-width:460px; margin:0 auto 36px; position:relative; }
+.coverage-search input{
+  width:100%; padding:14px 20px 14px 46px; background:var(--panel); border:1px solid var(--border); color:var(--text);
+  font-family:inherit; font-size:14px; outline:none; transition:border-color .2s;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+}
+.coverage-search input:focus{ border-color:var(--neon-cyan); }
+.coverage-search .icon{ position:absolute; left:18px; top:50%; transform:translateY(-50%); color:var(--text-dim2); }
+.coverage-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+.coverage-card{
+  background:color-mix(in srgb, var(--panel) 85%, transparent); backdrop-filter:blur(4px); border:1px solid var(--border); padding:16px 12px; text-align:center; font-weight:600; font-size:12px;
+  color:var(--text-dim); transition:all .2s; clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+}
+.coverage-card:hover{ border-color:var(--neon-cyan); color:var(--neon-cyan); transform:translateY(-3px); }
+.coverage-more{ text-align:center; margin-top:30px; }
+.coverage-more button{
+  background:var(--panel2); border:1px solid var(--neon-cyan); color:var(--neon-cyan); padding:12px 30px;
+  font-weight:700; font-size:12px; cursor:pointer; font-family:inherit; letter-spacing:1px; transition:all .2s;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+}
+.coverage-more button:hover{ background:var(--neon-cyan); color:#06111f; }
+
+.about{
+  background:radial-gradient(circle at 85% 20%,color-mix(in srgb,var(--neon-purple) 18%,transparent),transparent 45%), radial-gradient(circle at 10% 85%,color-mix(in srgb,var(--neon-cyan) 14%,transparent),transparent 40%), var(--panel2);
+  border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+}
+.about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+.about-grid h2{ font-family:'Orbitron',sans-serif; color:var(--text); font-size:28px; font-weight:800; margin-bottom:18px; }
+.about-grid p{ color:var(--text-dim); font-size:14px; margin-bottom:14px; }
+.about-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px; }
+.about-stats .stat{ text-align:center; background:var(--panel); border:1px solid var(--border); padding:20px 8px; clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px); }
+.about-stats .stat h3{ font-family:'Orbitron',sans-serif; font-size:22px; color:var(--neon-cyan); font-weight:900; }
+.about-stats .stat p{ font-size:10.5px; color:var(--text-dim); margin-top:4px; }
+.about-img-panel{ background:var(--panel); border:1px solid var(--border); padding:14px; clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px); }
+.about-img-panel img{ clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px); }
+
+.payment-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.payment-card{
+  background:var(--panel); border:1px solid var(--border); padding:24px 16px; text-align:center; transition:all .25s;
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px); position:relative; cursor:pointer;
+}
+.payment-card:hover{ transform:translateY(-6px); border-color:color-mix(in srgb, var(--text) 20%, transparent); }
+.payment-card .icon-wrap{ width:48px; height:48px; margin:0 auto 12px; display:flex; align-items:center; justify-content:center; font-size:21px; border:1px solid var(--border);
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);}
+.payment-card.p1 .icon-wrap{ color:#e2187f; background:#e2187f12; }
+.payment-card.p2 .icon-wrap{ color:#ff5733; background:#ff573312; }
+.payment-card.p3 .icon-wrap{ color:#1a73c7; background:#1a73c712; }
+.payment-card.p4 .icon-wrap{ color:#1fb860; background:#1fb86012; }
+.payment-card.p5 .icon-wrap{ color:var(--neon-cyan); background:color-mix(in srgb,var(--neon-cyan) 10%,transparent); }
+.payment-card.p6 .icon-wrap{ color:#ff8a2e; background:#ff8a2e12; }
+.payment-card h4{ font-size:13px; color:var(--text); font-weight:700; margin-bottom:4px; }
+.payment-card span{ font-size:10px; color:var(--text-dim); }
+.payment-card .click-hint{ font-size:9.5px; color:var(--neon-cyan); margin-top:8px; opacity:0; transition:opacity .2s; }
+.payment-card:hover .click-hint{ opacity:1; }
+
+.pay-modal-overlay{ position:fixed; inset:0; background:rgba(3,4,12,0.85); backdrop-filter:blur(6px); z-index:2000; display:none; align-items:center; justify-content:center; padding:20px; }
+.pay-modal-overlay.active{ display:flex; }
+.pay-modal{
+  background:var(--panel); border:1px solid var(--border); max-width:420px; width:100%; padding:30px; max-height:90vh; overflow-y:auto;
+  clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px); position:relative;
+}
+.pay-modal-close{ position:absolute; top:14px; right:18px; color:var(--text-dim); font-size:20px; cursor:pointer; background:none; border:none; }
+.pay-modal h3{ font-family:'Orbitron',sans-serif; font-size:16px; color:var(--text); margin-bottom:6px; }
+.pay-modal .sub{ font-size:12px; color:var(--text-dim); margin-bottom:18px; }
+.pay-qr-box{ background:#fff; padding:12px; display:flex; align-items:center; justify-content:center; margin-bottom:16px; clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px); min-height:120px; }
+.pay-qr-box img{ width:100%; max-width:260px; }
+.pay-qr-box .fallback{ color:#999; font-size:11px; text-align:center; font-family:'Montserrat',sans-serif; }
+.pay-detail-row{ display:flex; justify-content:space-between; align-items:center; background:var(--panel2); border:1px solid var(--border); padding:11px 14px; margin-bottom:9px; clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px); }
+.pay-detail-row .l{ font-size:10px; color:var(--text-dim); letter-spacing:0.5px; }
+.pay-detail-row .v{ font-size:13.5px; font-weight:800; color:var(--text); font-family:'Orbitron',sans-serif; }
+.pay-copy-btn{ font-size:10.5px; color:var(--neon-cyan); border:1px solid var(--neon-cyan); padding:5px 10px; cursor:pointer; background:none; clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px); }
+.pay-official-link{
+  display:block; text-align:center; margin-top:16px; background:linear-gradient(135deg,var(--neon-cyan),#0077ff); color:#06111f; font-weight:800;
+  padding:12px; font-size:12.5px; clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+}
+
+.test-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.test-card{ background:var(--panel); border:1px solid var(--border); padding:26px 22px; position:relative;
+  clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);}
+.quote-mark{ font-family:'Orbitron',sans-serif; font-size:38px; color:var(--neon-cyan); opacity:0.3; line-height:0.5; margin-bottom:10px; }
+.test-card p{ font-size:12.5px; color:var(--text-dim); margin-bottom:16px; }
+.test-user{ display:flex; align-items:center; gap:12px; }
+.test-avatar{ width:40px; height:40px; background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple)); display:flex; align-items:center; justify-content:center; color:#06111f; font-weight:800;
+  clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);}
+.test-user h5{ font-size:12.5px; color:var(--text); } .test-user span{ font-size:10.5px; color:var(--text-dim); }
+.stars{ color:var(--neon-orange); font-size:12px; margin-top:4px; }
+
+.faq-list{ max-width:850px; margin:0 auto; }
+.faq-item{ background:var(--panel); border:1px solid var(--border); margin-bottom:10px; overflow:hidden; clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);}
+.faq-q{ padding:18px 22px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-weight:700; font-size:13.5px; color:var(--text); }
+.faq-q .plus{ font-size:20px; color:var(--neon-cyan); transition:transform .3s; }
+.faq-item.open .plus{ transform:rotate(45deg); }
+.faq-a{ max-height:0; overflow:hidden; transition:max-height .3s ease, padding .3s; padding:0 22px; font-size:12.5px; color:var(--text-dim); }
+.faq-item.open .faq-a{ max-height:200px; padding:0 22px 18px; }
+
+.complaint-section{ background:linear-gradient(135deg, color-mix(in srgb,var(--neon-pink) 10%, var(--panel)), color-mix(in srgb,var(--neon-purple) 10%, var(--panel))); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.complaint-box{
+  max-width:680px; margin:0 auto; background:var(--panel); border:1px solid var(--neon-pink); padding:38px;
+  clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px);
+  box-shadow:0 0 40px color-mix(in srgb, var(--neon-pink) 15%, transparent);
+}
+.complaint-box h3{ font-family:'Orbitron',sans-serif; color:var(--neon-pink); font-size:17px; margin-bottom:6px; display:flex; align-items:center; gap:10px; }
+.complaint-box p.sub{ color:var(--text-dim); font-size:12.5px; margin-bottom:22px; }
+.complaint-type-row{ display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap; }
+.ctype{ padding:8px 16px; border:1px solid var(--border); font-size:11.5px; font-weight:700; cursor:pointer; color:var(--text-dim); transition:all .2s;
+  clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);}
+.ctype.active{ background:var(--neon-pink); color:#fff; border-color:var(--neon-pink); }
+.complaint-submit{
+  background:linear-gradient(135deg,var(--neon-pink),var(--neon-purple)); color:#fff; border:none; padding:14px 34px; font-weight:800; font-size:13px;
+  cursor:pointer; letter-spacing:0.5px; clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  box-shadow:0 0 24px color-mix(in srgb, var(--neon-pink) 35%, transparent); transition:transform .2s;
+}
+.complaint-submit:hover{ transform:translateY(-3px); }
+
+.contact-grid{ display:grid; grid-template-columns:1fr 1.3fr; gap:46px; }
+.contact-info-card{
+  background:var(--panel); border:1px solid var(--border); padding:36px 30px; position:relative; overflow:hidden;
+  clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px);
+}
+.contact-info-card h3{ font-family:'Orbitron',sans-serif; font-size:16px; margin-bottom:24px; color:var(--neon-cyan); }
+.contact-item{ display:flex; gap:16px; margin-bottom:20px; }
+.contact-item .ic{ width:42px; height:42px; background:var(--panel2); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:16px; color:var(--neon-cyan);
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);}
+.contact-item .txt h5{ font-size:10.5px; color:var(--text-dim2); margin-bottom:4px; letter-spacing:1px; text-transform:uppercase; }
+.contact-item .txt p{ font-size:13.5px; color:var(--text); }
+.contact-item .txt a{ color:var(--neon-cyan); }
+.schedule-box{ margin-top:22px; border-top:1px solid var(--border); padding-top:18px; }
+.schedule-box h5{ font-family:'Orbitron',sans-serif; font-size:11.5px; color:var(--neon-green); margin-bottom:12px; letter-spacing:1px; }
+.schedule-row{ display:flex; justify-content:space-between; font-size:12px; color:var(--text-dim); margin-bottom:8px; }
+.schedule-row b{ color:var(--text); }
+.social-row{ display:flex; gap:12px; margin-top:20px; }
+.social-row a{ width:36px; height:36px; background:var(--panel2); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; transition:all .2s; font-size:15px;
+  clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);}
+.social-row a:hover{ border-color:var(--neon-cyan); color:var(--neon-cyan); }
+
+.contact-form{ background:var(--panel); border:1px solid var(--border); padding:36px 32px; clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px); }
+.form-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+.form-group label{ font-size:11.5px; font-weight:700; color:var(--text-dim); display:block; margin-bottom:7px; letter-spacing:0.5px; }
+.form-group label .req{ color:var(--neon-pink); }
+.form-group input, .form-group textarea, .form-group select{
+  width:100%; padding:11px 14px; background:var(--input-bg); border:1px solid var(--border); color:var(--text);
+  font-family:inherit; font-size:13px; outline:none; transition:border-color .2s;
+  clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
+}
+.form-group input:focus, .form-group textarea:focus{ border-color:var(--neon-cyan); }
+.form-group textarea{ resize:vertical; min-height:100px; }
+.checkbox-row{ display:flex; align-items:center; gap:10px; margin:16px 0 22px; font-size:12px; color:var(--text-dim); }
+.submit-btn{
+  background:linear-gradient(135deg,var(--neon-cyan),#0077ff); color:#06111f; border:none; padding:13px 32px;
+  font-weight:800; font-size:12.5px; cursor:pointer; font-family:inherit; letter-spacing:0.5px;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  box-shadow:0 0 24px color-mix(in srgb,var(--neon-cyan) 30%,transparent); transition:transform .2s;
+}
+.submit-btn:hover{ transform:translateY(-3px); }
+
+.success-popup-overlay{ position:fixed; inset:0; background:rgba(3,4,12,0.85); backdrop-filter:blur(6px); z-index:3000; display:none; align-items:center; justify-content:center; padding:20px; }
+.success-popup-overlay.active{ display:flex; }
+.success-popup{
+  background:var(--panel); border:1px solid var(--neon-green); padding:40px; text-align:center; max-width:380px;
+  clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px);
+  box-shadow:0 0 50px color-mix(in srgb,var(--neon-green) 30%,transparent); animation:popIn .3s ease;
+}
+@keyframes popIn{ from{transform:scale(0.85);opacity:0;} to{transform:scale(1);opacity:1;} }
+.success-icon{ width:64px; height:64px; margin:0 auto 18px; border-radius:50%; background:color-mix(in srgb,var(--neon-green) 15%,transparent); border:2px solid var(--neon-green); display:flex; align-items:center; justify-content:center; font-size:28px; color:var(--neon-green); }
+.success-popup h3{ font-family:'Orbitron',sans-serif; color:var(--text); font-size:17px; margin-bottom:10px; }
+.success-popup p{ color:var(--text-dim); font-size:13px; margin-bottom:22px; }
+.success-popup button{
+  background:linear-gradient(135deg,var(--neon-green),#0d8f4e); color:#06111f; border:none; padding:12px 30px; font-weight:800; font-size:12.5px;
+  cursor:pointer; clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+}
+
+.cta-strip{ background:linear-gradient(135deg,var(--neon-purple),var(--neon-pink)); text-align:center; padding:56px 24px; color:#fff; position:relative; z-index:2;}
+.cta-strip h2{ font-family:'Orbitron',sans-serif; font-size:26px; font-weight:800; margin-bottom:12px; }
+.cta-strip p{ font-size:13.5px; margin-bottom:24px; opacity:0.95; }
+.cta-strip a{
+  background:#fff; color:#4a0d7a; font-weight:800; padding:15px 34px; display:inline-block; letter-spacing:0.5px;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px); transition:transform .2s;
+}
+.cta-strip a:hover{ transform:translateY(-3px); }
+
+footer{ background:var(--bg); border-top:1px solid var(--border); padding:56px 24px 24px; }
+.footer-grid{ max-width:1360px; margin:0 auto; display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:36px; padding-bottom:36px; border-bottom:1px solid var(--border); }
+.footer-brand img{ height:48px; margin-bottom:12px; }
+.footer-brand p{ font-size:12.5px; color:var(--text-dim); }
+footer h4{ font-family:'Orbitron',sans-serif; color:var(--neon-cyan); font-size:11.5px; margin-bottom:16px; letter-spacing:1.5px; }
+footer ul li{ margin-bottom:9px; font-size:12.5px; color:var(--text-dim); }
+footer ul li a:hover{ color:var(--neon-cyan); }
+.footer-bottom{ max-width:1360px; margin:22px auto 0; text-align:center; font-size:11.5px; color:var(--text-dim2); }
+
+.float-nav{
+  position:fixed; right:24px; bottom:90px; z-index:1500; display:flex; flex-direction:column; gap:10px;
+  cursor:grab; touch-action:none;
+}
+.float-nav.dragging{ cursor:grabbing; }
+.float-nav-btn{
+  width:48px; height:48px; border-radius:50%; background:var(--panel); border:1.5px solid var(--neon-cyan);
+  display:flex; align-items:center; justify-content:center; color:var(--neon-cyan); font-size:18px; cursor:pointer;
+  box-shadow:0 8px 24px rgba(0,0,0,0.3); transition:transform .15s, background .2s;
+  user-select:none;
+}
+.float-nav-btn:hover{ background:var(--neon-cyan); color:#06111f; transform:scale(1.08); }
+.float-nav-btn:active{ transform:scale(0.95); }
+.float-nav-btn.disabled{ opacity:0.35; pointer-events:none; }
+.float-nav-grip{
+  width:48px; height:16px; border-radius:10px; background:var(--panel2); border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center; gap:3px; cursor:grab;
+}
+.float-nav-grip span{ width:3px; height:3px; border-radius:50%; background:var(--text-dim2); }
+.float-nav-progress{
+  width:48px; height:4px; background:var(--panel2); border-radius:3px; overflow:hidden; border:1px solid var(--border);
+}
+.float-nav-progress-fill{ height:100%; width:0%; background:linear-gradient(90deg,var(--neon-cyan),var(--neon-green)); transition:width .1s linear; }
+
+@media(max-width:1100px){ .pricing-grid{ grid-template-columns:repeat(3,1fr); } }
+@media(max-width:1000px){
+  nav.main-nav{ display:none; } .menu-toggle{ display:flex; }
+  .hero-inner{ grid-template-columns:1fr; } .hero-text h1{ font-size:32px; }
+  .stats-row{ grid-template-columns:repeat(2,1fr); }
+  .feature-grid{ grid-template-columns:repeat(2,1fr); }
+  .ds-grid{ grid-template-columns:repeat(2,1fr); }
+  .pricing-grid{ grid-template-columns:repeat(2,1fr); }
+  .coverage-grid{ grid-template-columns:repeat(2,1fr); }
+  .about-grid{ grid-template-columns:1fr; }
+  .payment-grid{ grid-template-columns:repeat(2,1fr); }
+  .test-grid{ grid-template-columns:1fr; }
+  .contact-grid{ grid-template-columns:1fr; }
+  .footer-grid{ grid-template-columns:1fr 1fr; gap:26px; }
+  .form-row{ grid-template-columns:1fr; }
+  .float-nav{ right:14px; bottom:80px; }
+}
+
+/* ===== 3D rotating cube ===== */
+.cube-scene{display:flex;align-items:center;justify-content:center;perspective:1200px;min-height:460px;}
+.cube-tilt{transform-style:preserve-3d;transition:transform .25s ease-out;}
+.cube{position:relative;width:300px;height:300px;transform-style:preserve-3d;animation:cubeSpin 14s ease-in-out infinite;}
+@keyframes cubeSpin{0%{transform:rotateY(0) rotateX(6deg) translateY(0);}25%{transform:rotateY(90deg) rotateX(10deg) translateY(-18px);}50%{transform:rotateY(180deg) rotateX(6deg) translateY(0);}75%{transform:rotateY(270deg) rotateX(-6deg) translateY(18px);}100%{transform:rotateY(360deg) rotateX(6deg) translateY(0);}}
+.cube-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:24px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--neon-cyan) 18%,#0d1530),#060b18);
+  border:1px solid color-mix(in srgb,var(--neon-cyan) 55%,transparent);
+  box-shadow:inset 0 0 40px color-mix(in srgb,var(--neon-cyan) 25%,transparent),0 0 40px color-mix(in srgb,var(--neon-cyan) 20%,transparent);}
+.cube-face img{width:62%;height:62%;object-fit:contain;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--neon-cyan) 60%,transparent));}
+.cube-face.f1{transform:translateZ(150px);}.cube-face.f2{transform:rotateY(180deg) translateZ(150px);}
+.cube-face.f3{transform:rotateY(90deg) translateZ(150px);}.cube-face.f4{transform:rotateY(-90deg) translateZ(150px);}
+.cube-face.f5{transform:rotateX(90deg) translateZ(150px);}.cube-face.f6{transform:rotateX(-90deg) translateZ(150px);}
+@media(max-width:900px){.cube{width:200px;height:200px;}.cube-face.f1{transform:translateZ(100px);}.cube-face.f2{transform:rotateY(180deg) translateZ(100px);}.cube-face.f3{transform:rotateY(90deg) translateZ(100px);}.cube-face.f4{transform:rotateY(-90deg) translateZ(100px);}.cube-face.f5{transform:rotateX(90deg) translateZ(100px);}.cube-face.f6{transform:rotateX(-90deg) translateZ(100px);}.cube-scene{min-height:320px;}}
+/* ===== Cursor follower ===== */
+@media (hover:hover) and (pointer:fine){ body, a, button, .faq-q, .ctype{cursor:none !important;} }
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);z-index:99999;}
+.cursor-dot{width:10px;height:10px;background:var(--neon-cyan);box-shadow:0 0 12px var(--neon-cyan);transition:width .2s,height .2s,background .2s;}
+.cursor-ring{width:36px;height:36px;border:2px solid var(--neon-cyan);z-index:99998;transition:width .2s,height .2s,border-color .2s;}
+.cursor-dot.active{background:var(--neon-pink);width:14px;height:14px;}
+.cursor-ring.active{border-color:var(--neon-pink);width:54px;height:54px;}
+@media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none;}}
+</style>
+</head>
+<body class="theme-dark">
+<div class="cursor-dot" id="cursorDot"></div><div class="cursor-ring" id="cursorRing"></div>
+
+<header>
+  <div class="nav-container">
+    <img class="logo-img" id="mainLogo" src="" alt="Chittagong Focus Online">
+    <nav class="main-nav">
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#coverage">Coverage</a></li>
+        <li><a href="#payment">Payment</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#complaint">Complaint</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <div class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode"><div class="knob">🌙</div></div>
+      <a href="#pricing" class="nav-cta">Get Connected</a>
+      <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="status-badge"><span class="status-dot"></span>NETWORK STATUS: ONLINE</div>
+      <h1>Power Up With <span class="highlight">Focus Online</span></h1>
+      <p class="sub">Next-gen fiber internet across Chittagong. Zero service charges, zero contracts, maximum uptime.</p>
+      <div class="price-tag">৳500<span> / Month — Starting at 20 Mbps</span></div>
+      <div class="hero-cta-row">
+        <a href="#pricing" class="hero-cta">⚡ View Plans</a>
+        <a href="#contact" class="hero-cta ghost">Contact Sales</a>
+      </div>
+    </div>
+
+    <div class="cube-scene"><div class="cube-tilt" id="cubeTilt"><div class="cube"><div class="cube-face f1"><img class="cube-logo" alt="Focus Online"></div><div class="cube-face f2"><img class="cube-logo" alt="Focus Online"></div><div class="cube-face f3"><img class="cube-logo" alt="Focus Online"></div><div class="cube-face f4"><img class="cube-logo" alt="Focus Online"></div><div class="cube-face f5"><img class="cube-logo" alt="Focus Online"></div><div class="cube-face f6"><img class="cube-logo" alt="Focus Online"></div></div></div></div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stats-row">
+    <div class="stat"><h3>10,000+</h3><p>ACTIVE USERS</p></div>
+    <div class="stat"><h3>50+</h3><p>ZONES COVERED</p></div>
+    <div class="stat"><h3>99.9%</h3><p>NETWORK UPTIME</p></div>
+    <div class="stat"><h3>24/7</h3><p>LIVE SUPPORT</p></div>
+  </div>
+</div>
+
+<section>
+  <div class="section-inner">
+    <div class="section-head"><span class="eyebrow">Core Features</span><h2>Built For Performance</h2><p>Engineered infrastructure delivering consistent, high-speed connectivity from Focus Online.</p></div>
+    <div class="feature-grid">
+      <div class="feature-card"><div class="feature-icon">⚡</div><h3>FAST SPEED</h3><p>High-speed fiber connectivity for streaming, gaming and remote work.</p></div>
+      <div class="feature-card"><div class="feature-icon">🚫</div><h3>NO SERVICE CHARGE</h3><p>No hidden fees. What you see on the plan is what you pay.</p></div>
+      <div class="feature-card"><div class="feature-icon">📄</div><h3>NO CONTRACTS</h3><p>Fully flexible plans — upgrade, downgrade or cancel anytime.</p></div>
+      <div class="feature-card"><div class="feature-icon">📶</div><h3>POWERFUL COVERAGE</h3><p>Extensive network across Chittagong with strong signal strength.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="background:var(--panel2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="section-inner">
+    <div class="section-head"><span class="eyebrow">Digital Services</span><h2>More Than Just Internet</h2><p>A complete digital ecosystem built and maintained by Focus Online.</p></div>
+    <div class="ds-grid">
+      <div class="ds-card c1"><div class="ds-icon">🌐</div><h3>Fiber Broadband</h3><p>Ultra-fast, stable fiber-optic internet with unlimited data.</p></div>
+      <div class="ds-card c2"><div class="ds-icon">📺</div><h3>IPTV Service</h3><p>Stream live TV channels in HD quality over your Focus Online connection.</p></div>
+      <div class="ds-card c3"><div class="ds-icon">🏢</div><h3>Corporate Internet</h3><p>Dedicated bandwidth, static IP, and SLA-backed connectivity for businesses.</p></div>
+      <div class="ds-card c4"><div class="ds-icon">📷</div><h3>CCTV & Networking</h3><p>Complete surveillance camera setup and network installation.</p></div>
+      <div class="ds-card c5"><div class="ds-icon">🔒</div><h3>Static IP & VPN</h3><p>Secure dedicated IP addresses and VPN setup for remote servers.</p></div>
+      <div class="ds-card c6"><div class="ds-icon">🛠️</div><h3>24/7 Tech Support</h3><p>On-call and on-site support whenever you need assistance.</p></div>
+      <div class="ds-card c7">
+        <div class="ds-icon">📱</div><h3>Focus Online TV App</h3>
+        <p>Install our Android TV streaming app directly from our internal server.</p>
+        <a class="ds-link" href="http://172.20.0.17/data/StreamX.apk" target="_blank" rel="noopener">⬇ Download StreamX.apk</a>
+      </div>
+      <div class="ds-card c8">
+        <div class="ds-icon">🖥️</div><h3>TV Web Browser Portal</h3>
+        <p>Access the Focus Online Smart TV web browser gateway on our local network.</p>
+        <a class="ds-link" href="http://172.16.2.10/" target="_blank" rel="noopener">🌐 Open TV Web Browser</a>
+      </div>
+      <div class="ds-card c9">
+        <div class="ds-icon">🎬</div><h3>Focus Online Movie Servers</h3>
+        <p>Enjoy unlimited movies & shows on our dedicated Focus Online movie servers.</p>
+        <div class="ds-link-list">
+          <a class="ds-link" href="https://ctgmovies.com/" target="_blank" rel="noopener">🎥 ctgmovies.com</a>
+          <a class="ds-link" href="https://crazyctg.com/" target="_blank" rel="noopener">🎥 crazyctg.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="section-inner">
+    <div class="section-head"><span class="eyebrow">Select Your Tier</span><h2>Choose Your Plan</h2><p>Unlock the speed that fits your lifestyle. All Focus Online plans include free installation.</p></div>
+    <div class="pricing-grid">
+      <div class="price-card t1">
+        <div class="price-top"><div class="plan-name">STARTER</div><div class="speed">20<span>MBPS</span></div></div>
+        <div class="price-body"><div class="amount">৳500<span> /mo</span></div>
+          <ul class="price-feature-list"><li>Unlimited Data</li><li>Free Installation</li><li>24/7 Support</li></ul>
+          <a href="#contact" class="price-select-btn">SELECT</a></div>
+      </div>
+      <div class="price-card t2">
+        <div class="price-top"><div class="plan-name">LITE</div><div class="speed">30<span>MBPS</span></div></div>
+        <div class="price-body"><div class="amount">৳600<span> /mo</span></div>
+          <ul class="price-feature-list"><li>Unlimited Data</li><li>Free Installation</li><li>Priority Support</li></ul>
+          <a href="#contact" class="price-select-btn">SELECT</a></div>
+      </div>
+      <div class="price-card t3 popular">
+        <span class="popular-tag">MOST POPULAR</span>
+        <div class="price-top"><div class="plan-name">SILVER</div><div class="speed">40<span>MBPS</span></div></div>
+        <div class="price-body"><div class="amount">৳700<span> /mo</span></div>
+          <ul class="price-feature-list"><li>Unlimited Data</li><li>Free Installation</li><li>Priority Support</li><li>Static IP on Request</li></ul>
+          <a href="#contact" class="price-select-btn">SELECT</a></div>
+      </div>
+      <div class="price-card t4">
+        <div class="price-top"><div class="plan-name">GOLD</div><div class="speed">50<span>MBPS</span></div></div>
+        <div class="price-body"><div class="amount">৳800<span> /mo</span></div>
+          <ul class="price-feature-list"><li>Unlimited Data</li><li>Free Installation</li><li>Dedicated Support Line</li></ul>
+          <a href="#contact" class="price-select-btn">SELECT</a></div>
+      </div>
+      <div class="price-card t5">
+        <div class="price-top"><div class="plan-name">PLATINUM</div><div class="speed">100<span>MBPS</span></div></div>
+        <div class="price-body"><div class="amount">৳1000<span> /mo</span></div>
+          <ul class="price-feature-list"><li>Unlimited Data</li><li>Free Installation</li><li>Business-Grade Support</li><li>Free Static IP</li></ul>
+          <a href="#contact" class="price-select-btn">SELECT</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="coverage" class="coverage" style="background:var(--panel2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="bd-map-bg">
+    <svg viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="bdGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#00c2d6"/><stop offset="50%" stop-color="#1fb860"/><stop offset="100%" stop-color="#a43eff"/>
+      </linearGradient></defs>
+      <path d="M180 20 L210 25 L230 45 L225 70 L245 90 L260 85 L275 100 L270 125 L285 140 
+               L300 135 L310 160 L295 180 L305 200 L290 220 L300 245 L280 260 L285 285
+               L260 300 L265 330 L240 345 L245 375 L220 390 L225 420 L200 440 L195 470
+               L170 480 L165 460 L140 450 L135 420 L110 405 L115 375 L95 360 L100 330
+               L80 315 L90 285 L70 270 L80 240 L65 220 L75 195 L60 175 L75 150
+               L65 125 L85 110 L80 85 L105 70 L100 45 L130 35 L150 15 Z"
+            fill="none" stroke="url(#bdGrad)" stroke-width="3"/>
+      <circle cx="245" cy="90" r="6" fill="#00c2d6"><animate attributeName="r" values="5;9;5" dur="2s" repeatCount="indefinite"/></circle>
+      <text x="255" y="94" font-family="Orbitron" font-size="11" fill="#00c2d6">Chittagong</text>
+    </svg>
+  </div>
+  <div class="section-inner">
+    <div class="section-head"><span class="eyebrow">Service Zones</span><h2>Focus Online Coverage Map</h2><p>Search your area to check live availability on the Focus Online network.</p></div>
+    <div class="coverage-search"><span class="icon">🔍</span><input type="text" id="coverageSearch" placeholder="Search your zone..."></div>
+    <div class="coverage-grid" id="coverageGrid"></div>
+    <div class="coverage-more" id="moreWrap"><button id="loadMoreBtn">LOAD MORE ZONES</button></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <span class="eyebrow">About Us</span>
+        <h2>Focus Online — Powering Chittagong's Digital Grid</h2>
+        <p>Focus Online is a locally trusted ISP delivering fast, reliable, and affordable internet to homes and businesses across Chittagong.</p>
+        <p>With zero hidden charges, zero contracts, and an expanding coverage network, Focus Online makes quality internet simple and accessible for everyone.</p>
+        <div class="about-stats">
+          <div class="stat"><h3>24/7</h3><p>Support</p></div>
+          <div class="stat"><h3>50+</h3><p>Zones</p></div>
+          <div class="stat"><h3>0</h3><p>Hidden Fees</p></div>
+        </div>
+      </div>
+      <div class="about-img-panel"><img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=700&q=80" alt="Focus Online network technician"></div>
+    </div>
+  </div>
+</section>
+
+<section id="payment">
+  <div class="section-inner">
+    <div class="section-head"><span class="eyebrow">Transaction Hub</span><h2>Pay Your Focus Online Bill</h2><p>Multiple convenient payment methods supported — click any method for details.</p></div>
+    <div class="payment-grid">
+      <div class="payment-card p1" onclick="openPayModal('bkash')">
+        <div class="icon-wrap">📱</div><h4>bKash</h4><span>Merchant Payment</span>
+        <div class="click-hint">Click to Pay →</div>
+      </div>
+      <div class="payment-card p2" onclick="openPayModal('nagad')">
+        <div class="icon-wrap">💳</div><h4>Nagad</h4><span>Merchant Payment</span>
+        <div class="click-hint">Click to Pay →</div>
+      </div>
+      <div class="payment-card p3" onclick="openPayModal('bank')">
+        <div class="icon-wrap">🏦</div><h4>Bank Transfer</h4><span>BRAC Bank QR</span>
+        <div class="click-hint">Click to Pay →</div>
+      </div>
+      <div class="payment-card p4" onclick="openPayModal('online')">
+        <div class="icon-wrap">🌐</div><h4>Online Portal</h4><span>Pay via Website</span>
+        <div class="click-hint">Click for Details →</div>
+      </div>
+    </div>
+    <div class="payment-grid" style="margin-top:18px; grid-template-columns:repeat(2,1fr); max-width:560px; margin-left:auto; margin-right:auto;">
+      <div class="payment-card p5" onclick="openPayModal('cash')">
+        <div class="icon-wrap">🏠</div><h4>Cash at Office</h4><span>In-Person</span>
+        <div class="click-hint">Click for Address →</div>
+      </div>
+      <div class="payment-card p6" onclick="window.open('https://wa.me/8801614306988','_blank')">
+        <div class="icon-wrap">💬</div><h4>WhatsApp Support</h4><span>01614306988</span>
+        <div class="click-hint">Click to Chat →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pay-modal-overlay" id="payModalOverlay">
+  <div class="pay-modal">
+    <button class="pay-modal-close" onclick="closePayModal()">✕</button>
+    <div id="payModalContent"></div>
+  </div>
+</div>
+
+<section style="background:var(--panel2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="section-inner">
+    <div class="section-head"><span class="eyebrow">User Reviews</span><h2>What Our Customers Say</h2><p>Real feedback from real Focus Online customers.</p></div>
+    <div class="test-grid">
+      <div class="test-card"><div class="quote-mark">"</div><p>Switched from my old provider and never looked back. No service charges, honest pricing, and the speed is exactly as promised.</p>
+        <div class="test-user"><div class="test-avatar">R</div><div><h5>Rafiqul Islam</h5><span>Hamzerbag</span><div class="stars">★★★★★</div></div></div></div>
+      <div class="test-card"><div class="quote-mark">"</div><p>Great support team — had an issue at midnight and they fixed it within the hour. Highly recommend Focus Online.</p>
+        <div class="test-user"><div class="test-avatar">S</div><div><h5>Shirin Akter</h5><span>Oxyzen</span><div class="stars">★★★★★</div></div></div></div>
+      <div class="test-card"><div class="quote-mark">"</div><p>We use their corporate internet package for our office. Stable connection, static IP, zero downtime so far.</p>
+        <div class="test-user"><div class="test-avatar">M</div><div><h5>Mahmudul Hasan</h5><span>Muradpur</span><div class="stars">★★★★★</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-inner">
+    <div class="section-head"><span class="eyebrow">Help Center</span><h2>Frequently Asked Questions</h2></div>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q">Is there any hidden service charge? <span class="plus">+</span></div>
+        <div class="faq-a">No. All Focus Online plans are free from hidden service charges — the price you see is the price you pay every month.</div></div>
+      <div class="faq-item"><div class="faq-q">Do I need to sign a long-term contract? <span class="plus">+</span></div>
+        <div class="faq-a">Not at all. All our packages are contract-free, so you can upgrade, downgrade, or cancel anytime.</div></div>
+      <div class="faq-item"><div class="faq-q">How fast can I get installation done? <span class="plus">+</span></div>
+        <div class="faq-a">Installation is typically completed within 24-48 hours of confirming your area is within our coverage zone.</div></div>
+      <div class="faq-item"><div class="faq-q">What payment methods do you accept? <span class="plus">+</span></div>
+        <div class="faq-a">We accept bKash, Nagad, BRAC Bank transfer, cash at our office, and online payment options.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="complaint-section" id="complaint">
+  <div class="section-inner">
+    <div class="section-head"><span class="eyebrow">We're Listening</span><h2>File a Complaint</h2><p>Facing an issue with your connection or billing? Let Focus Online know and we'll resolve it quickly.</p></div>
+    <div class="complaint-box">
+      <h3>⚠ Complaint Form</h3>
+      <p class="sub">Your complaint will be sent directly to our support team at admin@focusonlinectg.com</p>
+      <form id="complaintForm" onsubmit="handleComplaintSubmit(event)">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name <span class="req">*</span></label><input type="text" required></div>
+          <div class="form-group"><label>Phone Number <span class="req">*</span></label><input type="tel" required></div>
+        </div>
+        <div class="form-group" style="margin-bottom:16px;"><label>Account / Connection ID (optional)</label><input type="text"></div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label>Complaint Type <span class="req">*</span></label>
+          <div class="complaint-type-row" id="complaintTypeRow">
+            <div class="ctype active" data-type="Connection Issue">Connection Issue</div>
+            <div class="ctype" data-type="Billing Issue">Billing Issue</div>
+            <div class="ctype" data-type="Speed Issue">Speed Issue</div>
+            <div class="ctype" data-type="Installation">Installation</div>
+            <div class="ctype" data-type="Other">Other</div>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;"><label>Describe Your Issue <span class="req">*</span></label><textarea required placeholder="Please explain the issue in detail..."></textarea></div>
+        <div style="margin-top:20px;">
+          <button type="submit" class="complaint-submit">🚩 Submit Complaint</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="cta-strip">
+  <h2>Ready to Level Up Your Internet?</h2>
+  <p>Join thousands of connected users across Chittagong with Focus Online today.</p>
+  <a href="#contact">Get Connected Now →</a>
+</div>
+
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-head"><span class="eyebrow">Get In Touch</span><h2>Contact Focus Online</h2><p>Have questions about plans or coverage? Reach out — we're here 24/7.</p></div>
+    <div class="contact-grid">
+      <div class="contact-info-card">
+        <h3>// CALL US 24/7</h3>
+        <div class="contact-item"><div class="ic">📞</div><div class="txt"><h5>Phone</h5><p>(880) 1819930503</p></div></div>
+        <div class="contact-item"><div class="ic">💬</div><div class="txt"><h5>WhatsApp</h5><p><a href="https://wa.me/8801614306988" target="_blank">01614306988</a></p></div></div>
+        <div class="contact-item"><div class="ic">📍</div><div class="txt"><h5>Address</h5><p>76, Hamzerbag Railgate, Beside Of Jenus Office, Hatzhazari, Chittagong-4211</p></div></div>
+        <div class="contact-item"><div class="ic">✉️</div><div class="txt"><h5>Email</h5><p>admin@focusonlinectg.com</p></div></div>
+        <div class="schedule-box">
+          <h5>SERVICE SCHEDULE</h5>
+          <div class="schedule-row"><span>Sat - Sun - Mon</span><b>9:30 AM – 12 AM</b></div>
+          <div class="schedule-row"><span>Tue - Wed - Thu</span><b>9:00 AM – 12 AM</b></div>
+          <div class="schedule-row"><span>Friday</span><b style="color:var(--neon-pink)">3:00 PM – 12 AM</b></div>
+        </div>
+        <div class="social-row">
+          <a href="https://www.facebook.com/FocusOnlineChittagong" target="_blank" rel="noopener" title="Facebook">f</a>
+          <a href="https://wa.me/8801614306988" target="_blank" rel="noopener" title="WhatsApp">w</a>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm" onsubmit="handleContactSubmit(event)">
+        <div class="form-row">
+          <div class="form-group"><label>First Name <span class="req">*</span></label><input type="text" name="first_name" required></div>
+          <div class="form-group"><label>Last Name <span class="req">*</span></label><input type="text" name="last_name" required></div>
+        </div>
+        <div class="form-group" style="margin-bottom:18px;"><label>Email <span class="req">*</span></label><input type="email" name="email" required></div>
+        <div class="form-group" style="margin-bottom:0;"><label>Comment or Message <span class="req">*</span></label><textarea name="message" required></textarea></div>
+        <div class="checkbox-row"><input type="checkbox" id="newsletter"><label for="newsletter">Would you like to join our email list?</label></div>
+        <button type="submit" class="submit-btn">SUBMIT</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img id="footerLogo" src="" alt="Focus Online">
+      <p>Focus Online — fast, reliable and affordable internet for homes and businesses across Chittagong, with no service charges and no contracts.</p>
+    </div>
+    <div><h4>PAGES</h4><ul><li><a href="#home">Home</a></li><li><a href="#services">Services</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#coverage">Coverage</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h4>SERVICES</h4><ul><li>Fiber Broadband</li><li>IPTV Service</li><li>Corporate Internet</li><li>Focus Online TV App</li><li>Movie Servers</li></ul></div>
+    <div><h4>CONTACT</h4><ul><li>📞 (880) 1819930503</li><li>💬 WhatsApp: 01614306988</li><li>✉️ admin@focusonlinectg.com</li><li>📍 Hamzerbag, Chittagong-4211</li><li><a href="https://www.facebook.com/FocusOnlineChittagong" target="_blank">📘 Facebook Page</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">© 2024 Focus Online. All rights reserved.</div>
+</footer>
+
+<div class="success-popup-overlay" id="successPopup">
+  <div class="success-popup">
+    <div class="success-icon">✓</div>
+    <h3 id="successTitle">Message Sent!</h3>
+    <p id="successMsg">Thank you! Focus Online will get back to you soon.</p>
+    <button onclick="closeSuccessPopup()">Close</button>
+  </div>
+</div>
+
+<!-- FLOATING DRAGGABLE SCROLL NAV -->
+<div class="float-nav" id="floatNav">
+  <div class="float-nav-grip" id="floatGrip"><span></span><span></span><span></span></div>
+  <div class="float-nav-btn" id="scrollUpBtn" title="Scroll Up">▲</div>
+  <div class="float-nav-progress"><div class="float-nav-progress-fill" id="scrollProgressFill"></div></div>
+  <div class="float-nav-btn" id="scrollDownBtn" title="Scroll Down">▼</div>
+</div>
+
+<script>
+  /* ================= IMAGES ================= */
+  const LOGO_SRC = "https://i.imgur.com/ZE3nY9t.png";
+  const BANK_QR_SRC = "https://i.imgur.com/ol4Ez3x.jpeg";
+  const BKASH_QR_SRC = "https://i.imgur.com/SuvvG5f.jpeg";
+  const NAGAD_QR_SRC = "https://i.imgur.com/1rJtqH8.jpeg";
+
+  document.getElementById('mainLogo').src = LOGO_SRC;
+
+  document.getElementById('footerLogo').src = LOGO_SRC;
+
+  // ===== THEME TOGGLE =====
+  const themeToggle = document.getElementById('themeToggle');
+  const knob = themeToggle.querySelector('.knob');
+  function setTheme(mode){
+    document.body.className = 'theme-' + mode;
+    knob.textContent = mode === 'dark' ? '🌙' : '☀️';
+    localStorage.setItem('fo_theme', mode);
+  }
+  themeToggle.addEventListener('click', ()=>{
+    const isDark = document.body.classList.contains('theme-dark');
+    setTheme(isDark ? 'light' : 'dark');
+  });
+  setTheme(localStorage.getItem('fo_theme') || 'dark');
+
+  // ===== COVERAGE AREAS =====
+  const areas = [
+    "Kabir Housing Society (Hamzerbag)","Gausia Residential Area (Hamzerbag)","Green View Residential Area (Hamzerbag)",
+    "Shymoly Residential Area (Hamzerbag)","Nazir Para","Summer View Residential Area (Basher Market)","Pilkhana",
+    "Shajahan Housing Society (Hamzerbag)","Momenbag Residential Area (Hamzerbag)","Hillview Residential Area",
+    "Muradpur","Bibirhat","Borobari Goli","Vandari Goli","Hamzerbag","Nazir Kha Lain","Thaifood Goli",
+    "Taherabad Residential Area (Aturdipu)","Jangalpara (Aturardipu)","Bonani Residential Area (Aturardipu)",
+    "Shahid Nagar","Hazi Para","M.A Sabur Residential Area","Shitol Zarna Residential Area (Oxyzen)","Kailar Gar (Oxyzen)",
+    "Gulbag Residential Area (Oxyzen)","Fatikchori Residential Area (Oxyzen)","Nayapara (Anana Residential Area)",
+    "Chadni Chinema Hal","Oxyzen","Green Vale Residential Area","Kunjochaya Residential Area","Technical","Murad Nagar",
+    "Kamrabad","Rupnagar Residential Area","Mojaffar Nagar","Sharshah","Bayazid Bostami","Bayazid Housing Society",
+    "Bangladesh Tea Board","Raufabad","Paharika Residential Area","Chattasri Residential Area","Northgate",
+    "Fishery Gate (Northgate)","Oil Mill (Northgate)","Taiyabiya (Northgate)","Green View (Oxyzen)","Pathanpara",
+    "Ruby Gate","Rahman Nagar","Adarsh Para Residential Area"
+  ];
+  const grid = document.getElementById('coverageGrid');
+  let currentShow = 15;
+  function renderGrid(filter=''){
+    grid.innerHTML = '';
+    const filtered = areas.filter(a => a.toLowerCase().includes(filter.toLowerCase()));
+    const list = filter ? filtered : filtered.slice(0, currentShow);
+    list.forEach(area=>{
+      const div = document.createElement('div');
+      div.className = 'coverage-card';
+      div.textContent = area;
+      grid.appendChild(div);
+    });
+    document.getElementById('moreWrap').style.display = (filter || currentShow >= areas.length) ? 'none' : 'block';
+  }
+  renderGrid();
+  document.getElementById('loadMoreBtn').addEventListener('click', ()=>{ currentShow += 15; renderGrid(); });
+  document.getElementById('coverageSearch').addEventListener('input', (e)=>{ renderGrid(e.target.value); });
+
+  // ===== FAQ =====
+  document.querySelectorAll('.faq-q').forEach(q=>{
+    q.addEventListener('click', ()=>{
+      const item = q.parentElement;
+      document.querySelectorAll('.faq-item').forEach(i=>{ if(i!==item) i.classList.remove('open'); });
+      item.classList.toggle('open');
+    });
+  });
+
+  // ===== SMOOTH SCROLL =====
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', function(e){
+      const href = this.getAttribute('href');
+      if(href.length>1 && document.querySelector(href)){
+        e.preventDefault();
+        document.querySelector(href).scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+
+  // ===== SPEED DIAL =====
+  window.addEventListener('load', ()=>{
+    var sr=document.getElementById('speedRing'); if(sr) sr.style.strokeDashoffset = 53;
+  });
+
+  // ===== PAYMENT MODALS =====
+  function qrBoxHtml(src, alt){
+    return `<div class="pay-qr-box">
+      <img src="${src}" alt="${alt}" onerror="this.parentElement.innerHTML='<div class=\\'fallback\\'>QR image failed to load.<br>Please contact support for payment details.</div>'">
+    </div>`;
+  }
+  const payData = {
+    bkash: {
+      title: "Pay with bKash", sub: "Scan the QR below or send payment to our Focus Online bKash Merchant number.",
+      qrSrc: BKASH_QR_SRC,
+      rows: [{ l:"MERCHANT NUMBER", v:"01814306988" }],
+      link: "https://www.bkash.com/en/products-services/payment", linkLabel: "Visit Official bKash Payment Page →"
+    },
+    nagad: {
+      title: "Pay with Nagad", sub: "Scan the QR below or send payment to our Focus Online Nagad Merchant number.",
+      qrSrc: NAGAD_QR_SRC,
+      rows: [{ l:"MERCHANT NUMBER", v:"01332526430" }],
+      link:"", linkLabel:""
+    },
+    bank: {
+      title: "BRAC Bank Transfer", sub: "Scan the QR via your banking app (Visa/Mastercard/Bangla QR supported) to pay instantly.",
+      qrSrc: BANK_QR_SRC,
+      rows: [
+        { l:"MERCHANT NAME", v:"CHITTAGONG FOCUS" },
+        { l:"MERCHANT ID", v:"460000000072583" },
+        { l:"TERMINAL ID", v:"86072583" },
+      ],
+      link:"", linkLabel:""
+    },
+    online: {
+      title: "Online Payment Portal", sub: "Our online billing portal is coming soon. For now, please use bKash, Nagad, or contact support directly.",
+      qrSrc:"", rows: [ { l:"SUPPORT", v:"01614306988" } ], link:"", linkLabel:""
+    },
+    cash: {
+      title: "Cash Payment at Office", sub: "Visit our office during service hours to pay your bill in cash.",
+      qrSrc:"",
+      rows: [
+        { l:"ADDRESS", v:"76, Hamzerbag Railgate, Chittagong-4211" },
+        { l:"PHONE", v:"01819930503" },
+      ],
+      link:"", linkLabel:""
+    }
+  };
+  function openPayModal(type){
+    const d = payData[type];
+    let html = `<h3>${d.title}</h3><div class="sub">${d.sub}</div>`;
+    if(d.qrSrc){ html += qrBoxHtml(d.qrSrc, d.title + ' QR'); }
+    d.rows.forEach(r=>{
+      html += `<div class="pay-detail-row"><div><div class="l">${r.l}</div><div class="v">${r.v}</div></div>
+        <button class="pay-copy-btn" onclick="copyText('${r.v}', this)">Copy</button></div>`;
+    });
+    if(d.link){ html += `<a class="pay-official-link" href="${d.link}" target="_blank" rel="noopener">${d.linkLabel}</a>`; }
+    document.getElementById('payModalContent').innerHTML = html;
+    document.getElementById('payModalOverlay').classList.add('active');
+  }
+  function closePayModal(){ document.getElementById('payModalOverlay').classList.remove('active'); }
+  document.getElementById('payModalOverlay').addEventListener('click', (e)=>{ if(e.target.id==='payModalOverlay') closePayModal(); });
+  function copyText(text, btn){
+    navigator.clipboard.writeText(text).then(()=>{
+      const orig = btn.textContent; btn.textContent='Copied!'; setTimeout(()=>btn.textContent=orig, 1200);
+    });
+  }
+
+  // ===== COMPLAINT TYPE SELECTOR =====
+  document.querySelectorAll('.ctype').forEach(c=>{
+    c.addEventListener('click', ()=>{
+      document.querySelectorAll('.ctype').forEach(x=>x.classList.remove('active'));
+      c.classList.add('active');
+    });
+  });
+
+  /* ================= FORM -> EMAIL (Formspree) ================= */
+  const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+
+  async function sendToFormspree(data){
+    try{
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: { "Accept": "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      return res.ok;
+    }catch(err){ return false; }
+  }
+
+  function showSuccessPopup(title, msg){
+    document.getElementById('successTitle').textContent = title;
+    document.getElementById('successMsg').textContent = msg;
+    document.getElementById('successPopup').classList.add('active');
+  }
+  function closeSuccessPopup(){ document.getElementById('successPopup').classList.remove('active'); }
+
+  async function handleContactSubmit(e){
+    e.preventDefault();
+    const form = e.target;
+    const data = {
+      form_type: "Contact Message",
+      first_name: form.first_name.value,
+      last_name: form.last_name.value,
+      email: form.email.value,
+      message: form.message.value,
+      _subject: "New Contact Message - Focus Online Website"
+    };
+    await sendToFormspree(data);
+    showSuccessPopup("Message Sent!", "Thank you! Your message has been sent to Focus Online support. We'll get back to you soon.");
+    form.reset();
+  }
+
+  async function handleComplaintSubmit(e){
+    e.preventDefault();
+    const form = e.target;
+    const inputs = form.querySelectorAll('input');
+    const activeType = document.querySelector('.ctype.active').dataset.type;
+    const data = {
+      form_type: "Complaint",
+      full_name: inputs[0].value,
+      phone: inputs[1].value,
+      account_id: inputs[2].value,
+      complaint_type: activeType,
+      description: form.querySelector('textarea').value,
+      _subject: "New Complaint - Focus Online Website"
+    };
+    await sendToFormspree(data);
+    showSuccessPopup("Complaint Submitted!", "Your complaint has been received by Focus Online support. We'll contact you shortly.");
+    form.reset();
+    document.querySelectorAll('.ctype').forEach(x=>x.classList.remove('active'));
+    document.querySelector('.ctype').classList.add('active');
+  }
+
+  /* =========================================================
+     FLOATING DRAGGABLE SCROLL NAV
+     - Fixed on screen, draggable via grip handle
+     - Click ▲/▼ to scroll up/down smoothly
+     - Progress bar shows page scroll position
+     - Buttons disable at top/bottom automatically
+  ========================================================= */
+  const floatNav = document.getElementById('floatNav');
+  const floatGrip = document.getElementById('floatGrip');
+  const scrollUpBtn = document.getElementById('scrollUpBtn');
+  const scrollDownBtn = document.getElementById('scrollDownBtn');
+  const progressFill = document.getElementById('scrollProgressFill');
+
+  let isDragging = false, offsetX=0, offsetY=0, dragMoved=false;
+
+  function startDrag(x,y){
+    isDragging = true; dragMoved = false;
+    floatNav.classList.add('dragging');
+    const rect = floatNav.getBoundingClientRect();
+    offsetX = x - rect.left; offsetY = y - rect.top;
+  }
+  function moveDrag(x,y){
+    if(!isDragging) return;
+    dragMoved = true;
+    let left = x - offsetX, top = y - offsetY;
+    left = Math.max(10, Math.min(window.innerWidth - floatNav.offsetWidth - 10, left));
+    top = Math.max(10, Math.min(window.innerHeight - floatNav.offsetHeight - 10, top));
+    floatNav.style.left = left + 'px'; floatNav.style.top = top + 'px';
+    floatNav.style.right = 'auto'; floatNav.style.bottom = 'auto';
+  }
+  function endDrag(){ isDragging = false; floatNav.classList.remove('dragging'); }
+
+  floatGrip.addEventListener('mousedown', (e)=> startDrag(e.clientX, e.clientY));
+  window.addEventListener('mousemove', (e)=> moveDrag(e.clientX, e.clientY));
+  window.addEventListener('mouseup', endDrag);
+  floatGrip.addEventListener('touchstart', (e)=>{ const t=e.touches[0]; startDrag(t.clientX, t.clientY); }, {passive:true});
+  window.addEventListener('touchmove', (e)=>{ if(isDragging){ const t=e.touches[0]; moveDrag(t.clientX, t.clientY); } }, {passive:true});
+  window.addEventListener('touchend', endDrag);
+
+  // Click to scroll - one viewport height per click, smooth
+  scrollUpBtn.addEventListener('click', ()=> window.scrollBy({top:-window.innerHeight*0.8, behavior:'smooth'}));
+  scrollDownBtn.addEventListener('click', ()=> window.scrollBy({top:window.innerHeight*0.8, behavior:'smooth'}));
+
+  // Update progress bar + disable buttons at top/bottom, in real time while scrolling
+  function updateScrollUI(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressFill.style.width = pct + '%';
+
+    scrollUpBtn.classList.toggle('disabled', scrollTop <= 5);
+    scrollDownBtn.classList.toggle('disabled', scrollTop >= docHeight - 5);
+  }
+  window.addEventListener('scroll', updateScrollUI, {passive:true});
+  window.addEventListener('resize', updateScrollUI);
+  updateScrollUI();
+
+  // ===== MOBILE MENU TOGGLE =====
+  document.getElementById('menuToggle').addEventListener('click', ()=>{
+    const nav = document.querySelector('.main-nav');
+    nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+    if(nav.style.display==='block'){
+      nav.style.position='absolute'; nav.style.top='100%'; nav.style.left='0'; nav.style.right='0';
+      nav.style.background='var(--panel)'; nav.style.borderTop='1px solid var(--border)'; nav.style.padding='16px';
+      nav.querySelector('ul').style.flexDirection='column';
+    }
+  });
+</script>
+
+<script>
+(function(){
+  var src="https://i.imgur.com/ZE3nY9t.png";
+  document.querySelectorAll('.cube-logo').forEach(function(i){i.src=src;});
+  var dot=document.getElementById('cursorDot'),ring=document.getElementById('cursorRing'),tilt=document.getElementById('cubeTilt');
+  var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+  addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';
+    if(tilt){var x=(mx/innerWidth-.5)*2,y=(my/innerHeight-.5)*2;tilt.style.transform='rotateY('+(x*30)+'deg) rotateX('+(-y*25)+'deg) translate3d('+(x*20)+'px,'+(y*20)+'px,0)';}});
+  (function loop(){rx+=(mx-rx)*.15;ry+=(my-ry)*.15;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+  document.addEventListener('mouseover',function(e){var on=!!e.target.closest('a,button,input,textarea,select,.faq-q,.ctype,[onclick]');dot.classList.toggle('active',on);ring.classList.toggle('active',on);});
+})();
+</script>
+</body>
+</html>
