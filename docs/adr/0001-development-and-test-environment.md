@@ -1,6 +1,6 @@
 # ADR 0001 — Development and test environment
 
-- Status: Proposed (the owner marks it Accepted)
+- Status: Accepted (by the owner, 2026-12-11)
 - Date: 2026-12-11
 - Supersedes: the "Development" lines in CLAUDE.md and docs/PROMPT.md that described WSL 2 or an Ubuntu dev VM
 

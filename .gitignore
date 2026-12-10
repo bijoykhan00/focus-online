@@ -16,6 +16,10 @@ dumps/
 *.sql.gz
 *.bak
 
+# Python bytecode (tools/)
+__pycache__/
+*.pyc
+
 # Personal Claude Code files
 CLAUDE.local.md
 .claude/settings.local.json

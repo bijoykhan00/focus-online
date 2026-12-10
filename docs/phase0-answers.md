@@ -154,3 +154,21 @@ unset C
 ```
 
 These OIDs come from docs/technical-appendix.md (section D) and are not yet verified; the captures are how we verify them. An empty file or "No Such Object" means that OID does not exist on that OLT — keep the file anyway.
+
+### Sanitise the captures (owner runs this; Python 3.8+, no extra packages)
+From the repository root, after capturing every OLT:
+
+```bash
+python3 tools/snmp_sanitiser.py                    # every OLT in fixtures/private/snmp/
+python3 tools/snmp_sanitiser.py --olt Oxygen-Olt   # or only one OLT
+```
+
+- It writes the copies to `fixtures/snmp/<OLT>/` and a `_sanitise-report.txt` in each folder.
+- What it changes:
+  - MACs and ONU serials get fake values. The vendor part is kept: the MAC's first 3 bytes and the serial's 4-letter vendor ID. Add `--scramble-oui` to replace the MAC vendor part too.
+  - IP addresses get fake values in 198.18.0.0/15.
+  - Free text (names, descriptions, phone numbers) becomes `REDACTED-<hash>`.
+  - Unknown lines are removed.
+- Numbers, OIDs, interface names, timestamps and the file layout stay unchanged.
+- It refuses to write anything if a real MAC, serial or IP address is still in the output.
+- Before committing, open the report and a few output files. The report shows only counts and shapes, such as `'A A 9'`, never values. If something still looks real, do not commit it; tell Claude Code the file name and shape.
