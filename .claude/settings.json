@@ -21,7 +21,9 @@
       "Bash(docker network prune*)",
       "Bash(docker builder prune*)",
       "Bash(docker compose down -v*)",
-      "Bash(docker compose * down -v*)"
+      "Bash(docker compose * down -v*)",
+      "Bash(git push*)",
+      "Bash(git -C * push*)"
     ]
   }
 }
