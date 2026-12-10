@@ -18,7 +18,7 @@
 - MikroTik CHR lab: separate CHR VMs on ESXi. Load tests: a separate temporary test VM on ESXi. Neither runs on 172.16.2.14.
 - Git: private GitHub repo; the server pulls with a read-only deploy key.
 - Production: the shared VM 172.16.2.14 (Ubuntu 22.04, upgrade to 24.04 planned; 23 GiB RAM) that already runs LibreNMS, Ollama, Open WebUI and Portainer. Follow the HOSTING section of docs/PROMPT.md exactly.
-- Deploy only through git: commit and push; the owner runs `git pull` and `docker compose -p focus-isp ...` on the server from your written instructions. Done by hand by the owner: creating `.env` and the external database volume.
+- Deploy only through git: Claude Code commits locally and never pushes; the owner pushes (`master` is the default branch), then runs `git pull` and `docker compose -p focus-isp ...` on the server from your written instructions. Done by hand by the owner: creating `.env` and the external database volume.
 - Keep LF line endings (see .gitattributes). Set executable bits with `git update-index --chmod=+x <script>` (Windows does not keep them). Every runtime script must run in a Linux container or on Ubuntu.
 
 ## Rules for every session
