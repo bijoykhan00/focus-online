@@ -112,6 +112,63 @@ timedatectl
 - Can 172.16.2.14 reach each CHR VM on TCP 8729? Can each CHR VM reach 172.16.2.14 on UDP (dev syslog port, chosen in Phase 1)?
 - Production router and OLT management subnets (subnets only, used for the dev egress block):
 - On this PC after installing PHP 8.4 and Composer, paste the output of `php -v`, `php -m` and `composer -V`:
+  - Installed 2026-12-11 under `G:\tools` (user Path only): PHP 8.4.28 NTS x64 from windows.php.net (`php-8.4.28-nts-Win32-vs17-x64.zip`, SHA-256 verified against releases.json) in `G:\tools\php`; Composer 2.11.4 from the official installer (SHA-384 verified against composer.github.io/installer.sig) in `G:\tools\composer`.
+  - `php.ini` comes from `php.ini-development` with `extension_dir = "G:\tools\php\ext"`. Enabled: curl, fileinfo, intl, mbstring, openssl, pdo_pgsql, pgsql, sodium, zip. `bcmath` is built into the Windows binary.
+  - Output below captured 2026-12-11 with stderr included; there were no startup warnings.
+
+```text
+$ php -v
+PHP 8.4.28 (cli) (built: Nov 18 2026 00:57:45) (NTS Visual C++ 2022 x64)
+Copyright (c) The PHP Group
+Built by The PHP Group
+Zend Engine v4.4.28, Copyright (c) Zend Technologies
+
+$ php -m
+[PHP Modules]
+bcmath
+calendar
+Core
+ctype
+curl
+date
+dom
+fileinfo
+filter
+hash
+iconv
+intl
+json
+libxml
+mbstring
+mysqlnd
+openssl
+pcre
+PDO
+pdo_pgsql
+pgsql
+Phar
+random
+readline
+Reflection
+session
+SimpleXML
+sodium
+SPL
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+zip
+zlib
+
+[Zend Modules]
+
+$ composer -V
+Composer version 2.11.4 2026-12-09 16:36:26
+PHP version 8.4.28 (G:\tools\php\php.exe)
+Run the "diagnose" command to get more detailed diagnostics output.
+```
 
 ---
 
