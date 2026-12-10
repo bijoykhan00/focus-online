@@ -1,0 +1,8 @@
+# Use Linux (LF) line endings for every text file: the app runs in Linux containers.
+# This stops Windows (CRLF) line endings from breaking shell scripts and Docker entrypoints.
+* text=auto eol=lf
+
+# Windows-only scripts keep Windows line endings
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
