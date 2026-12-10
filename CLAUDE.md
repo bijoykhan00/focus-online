@@ -13,10 +13,13 @@
 - Last approved phase: none
 
 ## Environments
-- Development: Claude Code on the owner's Windows PC (WSL 2, repo inside the Linux filesystem, not /mnt/c) or on an Ubuntu dev VM. Load tests and the MikroTik CHR lab run in development.
+- Development (ADR 0001): Claude Code writes code on the owner's Windows PC at `G:\dev\focus-online` (no Docker, no WSL; PHP 8.4 + Composer + Node 24 for scaffold, Pest unit tests, Larastan, Pint, Vite). Tests that need containers run in CI (GitHub Actions) and in the Compose project `focus-isp-dev` on 172.16.2.14, started by the owner, who pastes the output.
+- `focus-isp-dev`: own clone and directory, `docker compose -p focus-isp-dev`, prefix `focus-isp-dev-`, own ports (never 80/443/5140), hard limits, synthetic data only, never production credentials, DOCKER-USER egress block to production router/OLT subnets.
+- MikroTik CHR lab: separate CHR VMs on ESXi. Load tests: a separate temporary test VM on ESXi. Neither runs on 172.16.2.14.
+- Git: private GitHub repo; the server pulls with a read-only deploy key.
 - Production: the shared VM 172.16.2.14 (Ubuntu 22.04, upgrade to 24.04 planned; 23 GiB RAM) that already runs LibreNMS, Ollama, Open WebUI and Portainer. Follow the HOSTING section of docs/PROMPT.md exactly.
 - Deploy only through git: commit and push; the owner runs `git pull` and `docker compose -p focus-isp ...` on the server from your written instructions. Done by hand by the owner: creating `.env` and the external database volume.
-- Keep LF line endings (see .gitattributes). Every runtime script must run in a Linux container or on Ubuntu.
+- Keep LF line endings (see .gitattributes). Set executable bits with `git update-index --chmod=+x <script>` (Windows does not keep them). Every runtime script must run in a Linux container or on Ubuntu.
 
 ## Rules for every session
 - Work only on the current phase. Show a plan first and wait for the owner's OK before writing code.

@@ -102,6 +102,17 @@ timedatectl
 - Public domain + HTTPS available for the client portal and payment callbacks (yes/no):
 - Backup target (another machine / NAS):
 
+## 11. Development and test environment (see docs/adr/0001-development-and-test-environment.md)
+- GitHub private repository (owner/name):
+- Server directory for the production clone (`focus-isp`):
+- Server directory for the dev clone (`focus-isp-dev`):
+- `git --version` on 172.16.2.14:
+- ESXi version, and free CPU / RAM / datastore space for 4 small CHR VMs (7.24.7, 7.25.2, 7.15.2, 6.49.x) and 1 temporary load-test VM:
+- CHR VM management IPs (lab only):
+- Can 172.16.2.14 reach each CHR VM on TCP 8729? Can each CHR VM reach 172.16.2.14 on UDP (dev syslog port, chosen in Phase 1)?
+- Production router and OLT management subnets (subnets only, used for the dev egress block):
+- On this PC after installing PHP 8.4 and Composer, paste the output of `php -v`, `php -m` and `composer -V`:
+
 ---
 
 ## SNMP capture commands (owner runs these; read-only)
