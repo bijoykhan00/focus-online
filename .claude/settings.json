@@ -1,5 +1,12 @@
 {
   "permissions": {
+    "allow": [
+      "Bash(php -v)",
+      "Bash(php -m)",
+      "Bash(composer -V --no-ansi)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ],
     "deny": [
       "Read(.env)",
       "Read(.env.*)",
