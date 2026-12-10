@@ -11,9 +11,12 @@
   - Private GitHub repository; the server pulls with a read-only deploy key.
 - CLAUDE.md, docs/PROMPT.md and docs/phase0-answers.md (new section 11) updated to match.
 
+- GitHub private repository `bijoykhan00/focus-online` created; remote `origin` added; `master` pushed (owner, 2026-12-11).
+
 ### Waiting for the owner
-- Create the GitHub repository, add the remote, push.
-- Install PHP 8.4 + Composer on the PC.
+- Install PHP 8.4 + Composer on the PC (next), then paste `php -v`, `php -m` and `composer -V` into docs/phase0-answers.md section 11.
+- Decide the default branch: GitHub's default is `main`, which holds an unrelated website history (`index.html`, 2 commits from Nov 2026); the platform is on `master`. Until this is settled, server clones must use `git clone -b master ...`.
+- Add a read-only deploy key on the server for `git pull`.
 - Fill docs/phase0-answers.md. Needed before Phase 1: section 10 (server inventory, domain/HTTPS, backup target) and section 11. Needed before Phase 3: sections 1, 2, 3, 5. Needed before Phases 4–5: sections 4, 6, 7, 8, 9.
 
 - Capture each OLT, run the sanitiser, review the reports, commit `fixtures/snmp/`.

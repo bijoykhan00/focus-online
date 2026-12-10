@@ -103,7 +103,7 @@ timedatectl
 - Backup target (another machine / NAS):
 
 ## 11. Development and test environment (see docs/adr/0001-development-and-test-environment.md)
-- GitHub private repository (owner/name):
+- GitHub private repository (owner/name): bijoykhan00/focus-online (platform code on branch `master`)
 - Server directory for the production clone (`focus-isp`):
 - Server directory for the dev clone (`focus-isp-dev`):
 - `git --version` on 172.16.2.14:
